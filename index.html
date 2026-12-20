@@ -125,43 +125,48 @@
     .flatpickr-day.today { border: 1.5px solid #38a3dc !important; color: #0284c7 !important; font-weight: 700 !important; }
     .flatpickr-day:hover, .flatpickr-monthSelect-month:hover { background: #f1f5f9 !important; color: #0f172a !important; }
   </style>
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  window.addEventListener("DOMContentLoaded", async () => {
+      renderBanner();
+      updateCartBadge();
+      navigateTo("dashboard");
+      startStepAutoLoop();
+      lucide.createIcons();
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyC6BvLY2kamSVMcQ1IYzyheqUTje4nwgI0",
-      authDomain: "risaa-new.firebaseapp.com",
-      projectId: "risaa-new",
-      storageBucket: "risaa-new.firebasestorage.app",
-      messagingSenderId: "706984019407",
-      appId: "1:706984019407:web:5aabde05a981f085a9feba",
-      measurementId: "G-NQEXMZH8FH"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const storeDocRef = doc(db, "storefront", "toko_risaa_main");
-
-    window.cloudSync = {
-      async loadRemoteState() {
+      const applyRemoteState = (remote) => {
+        if (!remote || typeof remote !== "object") return;
+        state = {
+          ...structuredClone(defaultState),
+          ...remote,
+          settings: { ...defaultState.settings, ...(remote.settings || {}) }
+        };
         try {
-          const snap = await getDoc(storeDocRef);
-          return snap.exists() ? snap.data() : null;
-        } catch (err) {
-          console.warn("Gagal memuat data dari Firestore:", err);
-          return null;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        renderBanner();
+        updateCartBadge();
+        if (currentCatalogCat && currentCatalogCat !== "Robux") renderCatalog();
+        if (!document.getElementById("page-reviews")?.classList.contains("hidden")) {
+          renderReviews();
         }
-      },
-      async saveRemoteState(currentState) {
-        try {
-          await setDoc(storeDocRef, currentState, { merge: true });
-        } catch (err) {
-          console.warn("Gagal menyimpan data ke Firestore:", err);
+        if (!document.getElementById("page-admin")?.classList.contains("hidden") && isAdminLoggedIn) {
+          renderSalesKPIs();
+          renderAdminOrders();
+          renderAdminExpired();
+          renderAdminProducts();
+          renderAdminCustomers();
+          renderAdminSuppliers();
+          renderAdminReviews();
+          loadSettingsToForm();
         }
+      };
+
+      if (window.cloudSync && typeof window.cloudSync.listenRemoteState === "function") {
+        window.cloudSync.listenRemoteState(applyRemoteState);
+      } else if (window.cloudSync && typeof window.cloudSync.loadRemoteState === "function") {
+        const remote = await window.cloudSync.loadRemoteState();
+        applyRemoteState(remote);
       }
-    };
-  </script>
+    });
 </head>
 <body class="text-slate-700 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
   <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[120] hidden px-5 py-2.5 rounded-full bg-slate-800 dark:bg-pink-500 text-white text-xs font-semibold shadow-xl flex items-center gap-2 transition-all">
