@@ -1704,19 +1704,22 @@
     }
 
     function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(defaultState);
-        const parsed = JSON.parse(raw);
-        return {
-          ...structuredClone(defaultState),
-          ...parsed,
-          settings: { ...defaultState.settings, ...(parsed.settings || {}) },
-        };
-      } catch (e) {
-        return structuredClone(defaultState);
-      }
-    }
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return structuredClone(defaultState);
+    const parsed = JSON.parse(raw);
+    const merged = {
+      ...structuredClone(defaultState),
+      ...parsed,
+      settings: { ...defaultState.settings, ...(parsed.settings || {}) },
+    };
+    merged.settings.logoUrl = defaultState.settings.logoUrl;
+    merged.settings.bannerUrl = defaultState.settings.bannerUrl;
+    return merged;
+  } catch (e) {
+    return structuredClone(defaultState);
+  }
+}
 
     function saveState() {
       try {
@@ -1777,15 +1780,18 @@
       lucide.createIcons();
 
       const applyRemoteState = (remote) => {
-        if (!remote || typeof remote !== "object") return;
-        state = {
-          ...structuredClone(defaultState),
-          ...remote,
-          settings: { ...defaultState.settings, ...(remote.settings || {}) }
-        };
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {}
+  if (!remote || typeof remote !== "object") return;
+  const merged = {
+    ...structuredClone(defaultState),
+    ...remote,
+    settings: { ...defaultState.settings, ...(remote.settings || {}) }
+  };
+  merged.settings.logoUrl = defaultState.settings.logoUrl;
+  merged.settings.bannerUrl = defaultState.settings.bannerUrl;
+  state = merged;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
         renderBanner();
         updateCartBadge();
         if (currentCatalogCat && currentCatalogCat !== "Robux") renderCatalog();
