@@ -4106,5 +4106,80 @@
       return izin === "granted";
     }
   </script>
+  <!-- Banner ajakan pasang ke Home -->
+<div id="installHomeBanner" class="hidden fixed bottom-4 left-4 right-4 z-50 max-w-md mx-auto p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-pink-200 dark:border-purple-800 shadow-lg flex items-center justify-between gap-3">
+  <div class="text-xs text-slate-700 dark:text-slate-200 leading-snug">
+    <p class="font-bold text-pink-600 dark:text-pink-300">Pasang ke Home</p>
+    <p id="installHomeDesc">Simpan Toko Risaa ke layar utama HP agar aksesnya lebih cepat.</p>
+  </div>
+  <div class="flex items-center gap-2 shrink-0">
+    <button id="btnInstallHome" type="button" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-pink-400 to-purple-500 text-white text-xs font-bold">
+      Pasang
+    </button>
+    <button id="btnCloseInstallHome" type="button" class="px-2 py-1.5 text-xs text-slate-400 hover:text-slate-600">
+      Tutup
+    </button>
+  </div>
+</div>
+  <script>
+  (function () {
+    let deferredPrompt = null;
+    const banner = document.getElementById("installHomeBanner");
+    const descEl = document.getElementById("installHomeDesc");
+    const installBtn = document.getElementById("btnInstallHome");
+    const closeBtn = document.getElementById("btnCloseInstallHome");
+
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+
+    if (isStandalone || sessionStorage.getItem("hideInstallBanner") === "1") {
+      return;
+    }
+
+    const ua = window.navigator.userAgent.toLowerCase();
+    const isIos = /iphone|ipad|ipod/.test(ua);
+    const isSafari = /safari/.test(ua) && !/crios|fxios|edgios/.test(ua);
+
+    // Untuk Android / Chrome / Edge
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (banner) banner.classList.remove("hidden");
+    });
+
+    if (installBtn) {
+      installBtn.addEventListener("click", async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          if (banner) banner.classList.add("hidden");
+        } else if (isIos) {
+          alert("Di iPhone/iPad: ketuk tombol Bagikan (kotak dengan panah ke atas), lalu pilih 'Tambah ke Layar Utama' (Add to Home Screen).");
+        }
+      });
+    }
+
+    // Petunjuk untuk iPhone/iPad di Safari
+    if (isIos && isSafari && banner && descEl) {
+      descEl.textContent = "Ketuk ikon Bagikan lalu pilih 'Tambah ke Layar Utama' untuk memasang Toko Risaa.";
+      if (installBtn) installBtn.classList.add("hidden");
+      banner.classList.remove("hidden");
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => {
+        sessionStorage.setItem("hideInstallBanner", "1");
+        if (banner) banner.classList.add("hidden");
+      });
+    }
+
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      if (banner) banner.classList.add("hidden");
+    });
+  })();
+</script>
 </body>
 </html>
