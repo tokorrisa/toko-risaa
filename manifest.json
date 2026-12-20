@@ -7,12 +7,12 @@
   "theme_color": "#ec4899",
   "icons": [
     {
-      "src": "https://toko-risaa.vercel.app/logo.png",
+      "src": "https://tokorisaa.com/logo.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "https://toko-risaa.vercel.app/logo.png",
+      "src": "https://tokorisaa.com/logo.png",
       "sizes": "512x512",
       "type": "image/png"
     }
