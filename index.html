@@ -745,6 +745,7 @@
                     <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Produk &amp; Paket</th>
                     <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Supplier</th>
                     <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Harga</th>
+                    <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Bukti Pembayaran</th>
                     <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Status Pesanan</th>
                     <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">Aksi</th>
                   </tr>
@@ -2411,7 +2412,26 @@
       if (!f || !currentQrisOrder) return;
       currentQrisOrder.proofName = f.name;
       document.getElementById('qrisProofLabel').textContent = `✓ Terlampir: ${f.name}`;
+
+      // Kompres & simpan gambar bukti agar ringan di Firestore
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 600;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          currentQrisOrder.proofUrl = canvas.toDataURL('image/jpeg', 0.65);
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(f);
     }
+
     function confirmQrisProofWeb() {
       if (!currentQrisOrder) return;
       const newOrder = {
@@ -2422,6 +2442,9 @@
         total: currentQrisOrder.finalPrice,
         expense: Math.round(currentQrisOrder.finalPrice * 0.6),
         status: 'Menunggu Konfirmasi',
+        proofUrl: currentQrisOrder.proofUrl || '',
+        proofName: currentQrisOrder.proofName || '',
+        paymentStatus: currentQrisOrder.proofUrl ? 'Menunggu Cek' : 'Belum Upload',
         date: new Date().toLocaleDateString('id-ID'),
         expire: '+30 Hari',
       };
@@ -3571,8 +3594,7 @@
       }
       return null;
     }
-
-    function renderAdminOrders() {
+function renderAdminOrders() {
       const box = document.getElementById('adminOrderList');
       if (!box) return;
       initAdminOrderPickers();
@@ -3602,7 +3624,7 @@
       }
 
       if (!items.length) {
-        box.innerHTML = '<tr><td colspan="7" class="text-center text-xs text-slate-500 py-8">Belum ada order pada periode ini.</td></tr>';
+        box.innerHTML = '<tr><td colspan="8" class="text-center text-xs text-slate-500 py-8">Belum ada order pada periode ini.</td></tr>';
         return;
       }
 
@@ -3612,6 +3634,15 @@
         const srcCls = o.source === 'Manual' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/50 dark:text-purple-300' : 'bg-sky-100 text-sky-700 dark:bg-sky-900/50 dark:text-sky-300';
         const pkgInfo = [o.variation, o.duration].filter(Boolean).join(' • ');
         const menuId = `ordStatusMenu_${String(o.id).replace(/[^a-zA-Z0-9]/g, '')}`;
+
+        const proofSrc = o.proofUrl || o.paymentProof || o.buktiBayar || '';
+        const payStatus = o.paymentStatus || (proofSrc ? 'Menunggu Cek' : 'Belum Upload');
+        const payCls = payStatus === 'Valid'
+          ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300'
+          : payStatus === 'Tidak Valid'
+          ? 'border-rose-200 bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-300'
+          : 'border-pink-200 bg-white text-slate-700 dark:bg-[#231538] dark:border-purple-800 dark:text-slate-200';
+
         return `
           <tr class="hover:bg-pink-50/40 dark:hover:bg-purple-950/30 transition-colors">
             <td class="py-3 px-3 whitespace-nowrap"><div class="font-bold text-slate-800 dark:text-white">${o.date || '-'}${o.time ? ' • ' + o.time : ''}</div><span class="inline-block mt-0.5 px-2 py-0.5 rounded-full text-[9px] font-bold ${srcCls}">${srcLabel}</span></td>
@@ -3619,6 +3650,23 @@
             <td class="py-3 px-3 whitespace-nowrap"><div class="font-semibold text-slate-700 dark:text-slate-200">${o.product || '-'}</div>${pkgInfo ? `<div class="text-[10px] text-slate-500">${pkgInfo}</div>` : ''}</td>
             <td class="py-3 px-3 text-slate-600 dark:text-slate-300 whitespace-nowrap">${o.supplier || '-'}</td>
             <td class="py-3 px-3 font-bold text-pink-500 whitespace-nowrap">${formatRp(o.total)}</td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <div class="flex flex-col gap-1.5">
+                ${proofSrc
+                  ? `<button type="button" onclick="openProofModal('${o.id}')" class="inline-flex items-center gap-1.5 text-[10px] font-bold text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-950/60 hover:bg-purple-100 px-2 py-1 rounded-xl border border-purple-200 dark:border-purple-800 w-fit cursor-pointer">
+                       <img src="${proofSrc}" alt="Bukti" class="w-5 h-5 rounded object-cover border border-purple-200" />
+                       <span>Lihat Bukti</span>
+                     </button>`
+                  : `<span class="text-[10px] text-slate-400 italic">${o.proofName ? o.proofName : 'Tidak ada bukti'}</span>`
+                }
+                <select onchange="updatePaymentValidation('${o.id}', this.value)" class="text-[10px] font-bold border rounded-xl px-2 py-1 cursor-pointer focus:outline-none ${payCls}">
+                  <option value="Menunggu Cek" ${payStatus === 'Menunggu Cek' ? 'selected' : ''}>Menunggu Cek</option>
+                  <option value="Belum Upload" ${payStatus === 'Belum Upload' ? 'selected' : ''}>Belum Upload</option>
+                  <option value="Valid" ${payStatus === 'Valid' ? 'selected' : ''}>Valid</option>
+                  <option value="Tidak Valid" ${payStatus === 'Tidak Valid' ? 'selected' : ''}>Tidak Valid</option>
+                </select>
+              </div>
+            </td>
             <td class="py-3 px-3 whitespace-nowrap">
               <div class="relative inline-block">
                 <button type="button" onclick="toggleOrderStatusMenu(event, '${menuId}')" class="px-3 py-1 rounded-full text-[11px] font-bold inline-flex items-center gap-1.5 border cursor-pointer transition-all ${isDone ? 'bg-emerald-50 border-emerald-200 text-emerald-700 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300' : 'bg-amber-50 border-amber-200 text-amber-700 dark:bg-amber-950/40 dark:border-amber-800 dark:text-amber-300'}"><span class="w-1.5 h-1.5 rounded-full ${isDone ? 'bg-emerald-500' : 'bg-amber-500'}"></span>${isDone ? 'Selesai' : 'Proses'}<span class="text-[9px] opacity-70">▼</span></button>
@@ -3633,7 +3681,24 @@
         `;
       }).join('');
     }
+    function updatePaymentValidation(orderId, statusVal) {
+      const idx = (state.orders || []).findIndex(o => String(o.id) === String(orderId));
+      if (idx === -1) return;
+      state.orders[idx].paymentStatus = statusVal;
+      saveState();
+      renderAdminOrders();
+      showToast(`Pembayaran #${orderId} ditandai: ${statusVal}`);
+    }
 
+    function openProofModal(orderId) {
+      const target = (state.orders || []).find(o => String(o.id) === String(orderId));
+      const src = target?.proofUrl || target?.paymentProof || target?.buktiBayar || '';
+      if (!src) return showToast('Gambar bukti belum tersedia.');
+      const win = window.open('', '_blank');
+      if (win) {
+        win.document.write(`<title>Bukti Pembayaran #${orderId}</title><body style="margin:0;display:flex;justify-content:center;align-items:center;background:#111;min-height:100vh;"><img src="${src}" style="max-width:100%;max-height:100vh;object-fit:contain;" /></body>`);
+      }
+    }
     function initAdmOrdDateTimePicker(defaultDate) {
       if (typeof flatpickr === 'undefined') return;
       const el = document.getElementById('admOrdDateTime');
