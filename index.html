@@ -1845,13 +1845,16 @@
       lucide.createIcons();
     }
     function renderBanner() {
-      const s = state.settings || defaultState.settings;
+      const s = { ...defaultState.settings, ...(state.settings || {}) };
+      const finalLogo = defaultState.settings.logoUrl || s.logoUrl;
+      const finalBanner = defaultState.settings.bannerUrl || s.bannerUrl;
+
       ['navLogo', 'heroLogoImg'].forEach(id => {
         const el = document.getElementById(id);
-        if (el && s.logoUrl) el.src = s.logoUrl;
+        if (el && finalLogo) el.src = finalLogo;
       });
       const banner = document.getElementById('heroBannerImg');
-      if (banner && s.bannerUrl) banner.src = s.bannerUrl;
+      if (banner && finalBanner) banner.src = finalBanner;
       const welcome = document.getElementById('heroWelcomeText');
       if (welcome && s.welcomeText) welcome.textContent = s.welcomeText;
       const waLink = document.getElementById('footerWaLink');
