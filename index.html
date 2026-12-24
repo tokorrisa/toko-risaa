@@ -132,15 +132,15 @@
     import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
     import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 
-  const firebaseConfig = {
-  apiKey: "AIzaSyC9G4sOjgba2n-ZAc_q8R8vIqM4pFPbk2I",
-  authDomain: "toko-risa.firebaseapp.com",
-  projectId: "toko-risa",
-  storageBucket: "toko-risa.firebasestorage.app",
-  messagingSenderId: "1060464908767",
-  appId: "1:1060464908767:web:28869f66ffeecaf7074c6a",
-  measurementId: "G-SK9EFSKKHG"
-  };
+    const firebaseConfig = {
+      apiKey: "AIzaSyC9G4sOjgba2n-ZAc_q8R8vIqM4pFPbk2I",
+      authDomain: "toko-risa.firebaseapp.com",
+      projectId: "toko-risa",
+      storageBucket: "toko-risa.firebasestorage.app",
+      messagingSenderId: "1060464908767",
+      appId: "1:1060464908767:web:28869f66ffeecaf7074c6a",
+      measurementId: "G-SK9EFSKKHG"
+    };
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
@@ -412,6 +412,7 @@
       <div id="catalogGrid" class="hidden grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
       <div id="catalogPagination" class="hidden flex items-center justify-center gap-2 pt-2"></div>
     </section>
+
     <!-- ==================== PAGE 3: RIWAYAT ORDER ==================== -->
     <section id="page-history" class="hidden space-y-5">
       <div class="text-center space-y-1">
@@ -490,7 +491,6 @@
         </details>
       </div>
     </section>
-
     <!-- ==================== PAGE 6: ADMIN DASHBOARD ==================== -->
     <section id="page-admin" class="hidden">
       <div id="adminLoginScreen" class="min-h-[65vh] flex items-center justify-center p-4">
@@ -633,52 +633,6 @@
               </div>
               <button type="button" onclick="toggleAdminAddProductForm()" class="shrink-0 px-4 py-2 rounded-2xl bg-gradient-to-r from-pink-400 to-purple-400 text-white text-xs font-bold shadow-sm hover:opacity-95 transition-all cursor-pointer">+ Tambah Produk</button>
             </div>
-            <form id="admAddProductForm" onsubmit="saveAdminProduct(event)" class="hidden p-4 rounded-2xl bg-pink-50/60 dark:bg-purple-950/40 border border-pink-200/80 dark:border-purple-800/60 space-y-3 text-xs">
-              <div class="flex items-center justify-between">
-                <h4 id="admProdFormTitle" class="text-sm font-bold text-slate-800 dark:text-white">Tambah Produk Baru</h4>
-                <input id="admProdEditId" type="hidden" value="" />
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                <div class="space-y-1">
-                  <label class="font-semibold">Kategori Utama</label>
-                  <select id="admProdCat" onchange="updateAdmSubCategoryOptions()" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#231538] border border-pink-200 dark:border-purple-800">
-                    <option value="Aplikasi Premium">Aplikasi Premium</option>
-                    <option value="Sosmed Needs">Sosmed Needs</option>
-                  </select>
-                </div>
-                <div class="space-y-1">
-                  <label class="font-semibold">Sub-Kategori</label>
-                  <select id="admProdSub" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#231538] border border-pink-200 dark:border-purple-800"></select>
-                </div>
-                <div class="space-y-1">
-                  <label class="font-semibold">Nama Aplikasi / Produk</label>
-                  <input id="admProdName" required type="text" placeholder="Contoh: Viu Premium" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#231538] border border-pink-200 dark:border-purple-800" />
-                </div>
-                <div class="space-y-1 sm:col-span-2 lg:col-span-3">
-                  <label class="font-semibold">URL Foto Produk (opsional)</label>
-                  <input id="admProdImg" type="text" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#231538] border border-pink-200 dark:border-purple-800" />
-                </div>
-                <div class="space-y-1 sm:col-span-2 lg:col-span-3">
-                  <label class="font-semibold">Deskripsi</label>
-                  <textarea id="admProdDesc" rows="2" placeholder="Tulis deskripsi produk..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#231538] border border-pink-200 dark:border-purple-800"></textarea>
-                </div>
-                <div class="space-y-1 sm:col-span-2 lg:col-span-3">
-                  <label class="font-semibold">SNK (Syarat &amp; Ketentuan)</label>
-                  <textarea id="admProdSnk" rows="2" placeholder="Tulis SNK produk..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#231538] border border-pink-200 dark:border-purple-800"></textarea>
-                </div>
-              </div>
-              <div class="space-y-2 pt-1">
-                <div class="flex items-center justify-between gap-2">
-                  <label class="font-bold text-slate-700 dark:text-slate-200">Plan Produk (Variasi, Durasi &amp; Harga)</label>
-                  <button type="button" onclick="addAdmPlanRow()" class="px-3 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 dark:bg-purple-900/60 text-purple-700 dark:text-purple-200 font-bold text-[11px] cursor-pointer transition-all">+ Tambah Plan</button>
-                </div>
-                <div id="admPlansContainer" class="space-y-2"></div>
-              </div>
-              <div class="flex justify-end gap-2 pt-2 border-t border-pink-200/70 dark:border-purple-800/50">
-                <button type="button" onclick="closeAdminProductForm()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-purple-900/50 text-slate-600 dark:text-slate-300 font-bold cursor-pointer">Batal</button>
-                <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-pink-400 to-purple-400 text-white font-bold shadow-sm cursor-pointer">Simpan</button>
-              </div>
-            </form>
             <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
               <button type="button" onclick="switchAdminCatalogCat('Aplikasi Premium')" data-admcat="Aplikasi Premium" class="adm-cat-btn py-3 px-3 rounded-2xl border text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer">
                 <i data-lucide="tv" class="w-4 h-4 shrink-0"></i>
@@ -865,7 +819,6 @@
 
           <div id="adm-settings" class="hidden p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#231538] border border-pink-100 dark:border-purple-800/50 space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              
               <div class="space-y-1">
                 <label class="text-xs font-semibold">Nomor WhatsApp Admin (diawali 62)</label>
                 <input id="setWaNumber" type="text" class="w-full px-3.5 py-2 rounded-xl bg-pink-50/70 dark:bg-purple-950/60 border border-pink-200 dark:border-purple-800 text-xs" />
@@ -999,7 +952,7 @@
       </div>
     </section>
   </main>
- <footer class="pb-20 md:pb-6 pt-2 text-center text-xs text-slate-400 dark:text-slate-500 space-y-3">
+  <footer class="pb-20 md:pb-6 pt-2 text-center text-xs text-slate-400 dark:text-slate-500 space-y-3">
     <div class="flex items-center justify-center gap-2.5 flex-wrap">
       <a id="footerWaLink" href="https://wa.me/6281234567890" target="_blank" class="px-3.5 py-1.5 rounded-full bg-white/90 dark:bg-[#231538]/90 border border-pink-100 dark:border-purple-800/50 text-emerald-500 font-semibold inline-flex items-center gap-1.5 shadow-sm hover:scale-105 transition-transform">
         <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp
@@ -1039,7 +992,9 @@
       <span>QnA</span>
     </button>
   </nav>
-<div id="adminProductModal" class="hidden fixed inset-0 z-[95] bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
+
+  <!-- Pop-up Modal Tambah / Edit Katalog -->
+  <div id="adminProductModal" class="hidden fixed inset-0 z-[95] bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-2xl rounded-3xl bg-white dark:bg-[#231538] border border-pink-100 dark:border-purple-800 shadow-2xl overflow-hidden">
       <div class="flex items-center justify-between px-5 py-3.5 border-b border-pink-100 dark:border-purple-800/50">
         <h4 id="admProdFormTitle" class="text-sm sm:text-base font-bold text-slate-800 dark:text-white">Tambah Produk Baru</h4>
@@ -1091,8 +1046,6 @@
     </div>
   </div>
 
-
-  
   <div id="packageModal" class="hidden fixed inset-0 z-[80] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl bg-white dark:bg-[#231538] border border-pink-100 dark:border-purple-800 shadow-2xl overflow-hidden">
       <div class="flex items-center justify-between px-5 py-3.5 border-b border-pink-100 dark:border-purple-800/50">
@@ -1200,7 +1153,7 @@
           </div>
           <div class="space-y-1">
             <label class="text-xs font-semibold opacity-80">Jumlah Followers / Likes Awal</label>
-            <input id="abnInitialFollowers" type="number" min="0" oninput="updateFollowersFinal()" placeholder="Contoh: 1200" class="w-full px-4 py-2 rounded-2xl bg-pink-50/70 dark:bg-purple-950/60 border border-pink-200/70 dark:border-purple-800/50 text-sm" />
+            <input id="abnInitialFollowers" type="number" min="0" oninput="updateFollowersFinal()" placeholder="Contoh: 1200" class="w-full px-4 py-2 rounded-2xl bg-pink-50/70 dark:bg-purple-950/70 border border-pink-200/70 dark:border-purple-800/50 text-sm" />
           </div>
           <div class="space-y-1">
             <label class="text-xs font-semibold opacity-80">Followers / Likes Akhir (Otomatis)</label>
@@ -1758,22 +1711,22 @@
     }
 
     function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return structuredClone(defaultState);
-    const parsed = JSON.parse(raw);
-    const merged = {
-      ...structuredClone(defaultState),
-      ...parsed,
-      settings: { ...defaultState.settings, ...(parsed.settings || {}) },
-    };
-    merged.settings.logoUrl = defaultState.settings.logoUrl;
-    merged.settings.bannerUrl = defaultState.settings.bannerUrl;
-    return merged;
-  } catch (e) {
-    return structuredClone(defaultState);
-  }
-}
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        const merged = {
+          ...structuredClone(defaultState),
+          ...parsed,
+          settings: { ...defaultState.settings, ...(parsed.settings || {}) },
+        };
+        merged.settings.logoUrl = defaultState.settings.logoUrl;
+        merged.settings.bannerUrl = defaultState.settings.bannerUrl;
+        return merged;
+      } catch (e) {
+        return structuredClone(defaultState);
+      }
+    }
 
     function saveState() {
       try {
@@ -1834,18 +1787,18 @@
       lucide.createIcons();
 
       const applyRemoteState = (remote) => {
-  if (!remote || typeof remote !== "object") return;
-  const merged = {
-    ...structuredClone(defaultState),
-    ...remote,
-    settings: { ...defaultState.settings, ...(remote.settings || {}) }
-  };
-  merged.settings.logoUrl = defaultState.settings.logoUrl;
-  merged.settings.bannerUrl = defaultState.settings.bannerUrl;
-  state = merged;
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch (e) {}
+        if (!remote || typeof remote !== "object") return;
+        const merged = {
+          ...structuredClone(defaultState),
+          ...remote,
+          settings: { ...defaultState.settings, ...(remote.settings || {}) }
+        };
+        merged.settings.logoUrl = defaultState.settings.logoUrl;
+        merged.settings.bannerUrl = defaultState.settings.bannerUrl;
+        state = merged;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
         renderBanner();
         updateCartBadge();
         if (currentCatalogCat && currentCatalogCat !== "Robux") renderCatalog();
@@ -2466,7 +2419,6 @@
       currentQrisOrder.proofName = f.name;
       document.getElementById('qrisProofLabel').textContent = `✓ Terlampir: ${f.name}`;
 
-      // Kompres & simpan gambar bukti agar ringan di Firestore
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
@@ -3290,8 +3242,12 @@
       }
 
       renderAdmPlans();
-      const form = document.getElementById('admAddProductForm');
-      if (form) { form.classList.remove('hidden'); form.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+      const modal = document.getElementById('adminProductModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        syncModalBodyScrollLock();
+        lucide.createIcons();
+      }
     }
 
     function saveAdminProduct(e) {
@@ -3649,7 +3605,7 @@
       }
       return null;
     }
-function renderAdminOrders() {
+    function renderAdminOrders() {
       const box = document.getElementById('adminOrderList');
       if (!box) return;
       initAdminOrderPickers();
@@ -4236,20 +4192,20 @@ function renderAdminOrders() {
     }
   </script>
   <!-- Banner ajakan pasang ke Home -->
-<div id="installHomeBanner" class="hidden fixed bottom-4 left-4 right-4 z-50 max-w-md mx-auto p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-pink-200 dark:border-purple-800 shadow-lg flex items-center justify-between gap-3">
-  <div class="text-xs text-slate-700 dark:text-slate-200 leading-snug">
-    <p class="font-bold text-pink-600 dark:text-pink-300">Pasang ke Home</p>
-    <p id="installHomeDesc">Simpan Toko Risaa ke layar utama HP agar aksesnya lebih cepat.</p>
+  <div id="installHomeBanner" class="hidden fixed bottom-4 left-4 right-4 z-50 max-w-md mx-auto p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-pink-200 dark:border-purple-800 shadow-lg flex items-center justify-between gap-3">
+    <div class="text-xs text-slate-700 dark:text-slate-200 leading-snug">
+      <p class="font-bold text-pink-600 dark:text-pink-300">Pasang ke Home</p>
+      <p id="installHomeDesc">Simpan Toko Risaa ke layar utama HP agar aksesnya lebih cepat.</p>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="btnInstallHome" type="button" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-pink-400 to-purple-500 text-white text-xs font-bold">
+        Pasang
+      </button>
+      <button id="btnCloseInstallHome" type="button" class="px-2 py-1.5 text-xs text-slate-400 hover:text-slate-600">
+        Tutup
+      </button>
+    </div>
   </div>
-  <div class="flex items-center gap-2 shrink-0">
-    <button id="btnInstallHome" type="button" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-pink-400 to-purple-500 text-white text-xs font-bold">
-      Pasang
-    </button>
-    <button id="btnCloseInstallHome" type="button" class="px-2 py-1.5 text-xs text-slate-400 hover:text-slate-600">
-      Tutup
-    </button>
-  </div>
-</div>
   <script>
   (function () {
     let deferredPrompt = null;
@@ -4270,7 +4226,6 @@ function renderAdminOrders() {
     const isIos = /iphone|ipad|ipod/.test(ua);
     const isSafari = /safari/.test(ua) && !/crios|fxios|edgios/.test(ua);
 
-    // Untuk Android / Chrome / Edge
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredPrompt = e;
@@ -4290,7 +4245,6 @@ function renderAdminOrders() {
       });
     }
 
-    // Petunjuk untuk iPhone/iPad di Safari
     if (isIos && isSafari && banner && descEl) {
       descEl.textContent = "Ketuk ikon Bagikan lalu pilih 'Tambah ke Layar Utama' untuk memasang Toko Risaa.";
       if (installBtn) installBtn.classList.add("hidden");
@@ -4309,6 +4263,6 @@ function renderAdminOrders() {
       if (banner) banner.classList.add("hidden");
     });
   })();
-</script>
+  </script>
 </body>
 </html>
