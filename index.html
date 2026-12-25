@@ -617,95 +617,133 @@
             </div>
           </div>
 
-          <div id="adm-settings" class="hidden p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#231538] border border-pink-100 dark:border-purple-800/50 space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="space-y-1"><label class="text-xs font-semibold">Nomor WhatsApp Admin (diawali 62)</label><input id="setWaNumber" type="text" class="w-full px-3.5 py-2 rounded-xl bg-pink-50/70 dark:bg-purple-950/60 border border-pink-200 dark:border-purple-800 text-xs" /></div>
-              <div class="space-y-1"><label class="text-xs font-semibold">Link Instagram</label><input id="setIgUrl" type="text" placeholder="https://instagram.com/..." class="w-full px-3.5 py-2 rounded-xl bg-pink-50/70 dark:bg-purple-950/60 border border-pink-200 dark:border-purple-800 text-xs" /></div>
-              <div class="space-y-1"><label class="text-xs font-semibold">Link X (Twitter)</label><input id="setXUrl" type="text" placeholder="https://x.com/..." class="w-full px-3.5 py-2 rounded-xl bg-pink-50/70 dark:bg-purple-950/60 border border-pink-200 dark:border-purple-800 text-xs" /></div>
-              <div class="space-y-1"><label class="text-xs font-semibold">Link TikTok</label><input id="setTiktokUrl" type="text" placeholder="https://tiktok.com/@..." class="w-full px-3.5 py-2 rounded-xl bg-pink-50/70 dark:bg-purple-950/60 border border-pink-200 dark:border-purple-800 text-xs" /></div>
-              <div class="space-y-1"><label class="text-xs font-semibold">Diskon Promo Otomatis (%)</label><input id="setPromoPercent" type="number" min="0" max="100" placeholder="Contoh: 5" class="w-full px-3.5 py-2 rounded-xl bg-pink-50/70 dark:bg-purple-950/60 border border-pink-200 dark:border-purple-800 text-xs" /></div>
-              <div class="space-y-1"><label class="text-xs font-semibold">Minimal Belanja Promo (Rp)</label><input id="setPromoMin" type="number" min="0" placeholder="Contoh: 50000" class="w-full px-3.5 py-2 rounded-xl bg-pink-50/70 dark:bg-purple-950/60 border border-pink-200 dark:border-purple-800 text-xs" /></div>
-            </div>
-            <div class="space-y-1"><label class="text-xs font-semibold">Teks Sambutan Dashboard</label><textarea id="setWelcomeText" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-pink-50/70 dark:bg-purple-950/60 border border-pink-200 dark:border-purple-800 text-xs"></textarea></div>
-            <div class="space-y-1"><label class="text-xs font-semibold">Teks Bawah Loyalty Card (opsional)</label><textarea id="setLoyaltyNote" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-pink-50/70 dark:bg-purple-950/60 border border-pink-200 dark:border-purple-800 text-xs"></textarea></div>
-
-            <div class="p-4 rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-800/50 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <div><h4 class="text-xs sm:text-sm font-bold text-slate-800 dark:text-white flex items-center gap-1.5"><i data-lucide="message-circle" class="w-4 h-4 text-emerald-500"></i> Template Pesan WhatsApp</h4><p class="text-[11px] text-slate-500">Format pesan otomatis checkout WA &amp; pengingat expired.</p></div>
-                <button type="button" onclick="resetWaTemplatesToDefault()" class="shrink-0 px-3 py-1.5 rounded-xl bg-white dark:bg-[#231538] border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold hover:bg-emerald-50 cursor-pointer">Reset Default</button>
+          <div id="adm-settings" class="hidden space-y-4">
+            <!-- Section A: Toko & Promo -->
+            <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#231538] border border-pink-100 dark:border-purple-800/50 space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-pink-100 dark:bg-pink-900/50 text-pink-600 dark:text-pink-300 text-[10px] font-bold">A</span>
+                <h3 class="text-xs sm:text-sm font-bold text-slate-800 dark:text-white">Toko &amp; Promo</h3>
               </div>
-              <div class="space-y-1"><label class="text-xs font-semibold">Pesan Checkout Produk (App &amp; Sosmed)</label><textarea id="setWaOrderTpl" rows="4" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-purple-950/60 border border-emerald-200 dark:border-emerald-800/70 text-xs leading-relaxed"></textarea></div>
-              <div class="space-y-1"><label class="text-xs font-semibold">Pesan Checkout Robux</label><textarea id="setWaRobuxTpl" rows="4" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-purple-950/60 border border-emerald-200 dark:border-emerald-800/70 text-xs leading-relaxed"></textarea></div>
-              <div class="space-y-1"><label class="text-xs font-semibold">Pesan Pengingat Expired</label><textarea id="setWaReminderTpl" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-purple-950/60 border border-emerald-200 dark:border-emerald-800/70 text-xs leading-relaxed"></textarea></div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div class="space-y-1"><label class="font-semibold">Nomor WhatsApp Admin (diawali 62)</label><input id="setWaNumber" type="text" class="w-full px-3.5 py-2 rounded-xl bg-pink-50/70 dark:bg-purple-950/60 border border-pink-200 dark:border-purple-800" /></div>
+                <div class="space-y-1"><label class="font-semibold">Link Instagram</label><input id="setIgUrl" type="text" placeholder="https://instagram.com/..." class="w-full px-3.5 py-2 rounded-xl bg-pink-50/70 dark:bg-purple-950/60 border border-pink-200 dark:border-purple-800" /></div>
+                <div class="space-y-1"><label class="font-semibold">Link X (Twitter)</label><input id="setXUrl" type="text" placeholder="https://x.com/..." class="w-full px-3.5 py-2 rounded-xl bg-pink-50/70 dark:bg-purple-950/60 border border-pink-200 dark:border-purple-800" /></div>
+                <div class="space-y-1"><label class="font-semibold">Link TikTok</label><input id="setTiktokUrl" type="text" placeholder="https://tiktok.com/@..." class="w-full px-3.5 py-2 rounded-xl bg-pink-50/70 dark:bg-purple-950/60 border border-pink-200 dark:border-purple-800" /></div>
+                <div class="space-y-1"><label class="font-semibold">Diskon Promo Otomatis (%)</label><input id="setPromoPercent" type="number" min="0" max="100" placeholder="Contoh: 5" class="w-full px-3.5 py-2 rounded-xl bg-pink-50/70 dark:bg-purple-950/60 border border-pink-200 dark:border-purple-800" /></div>
+                <div class="space-y-1"><label class="font-semibold">Minimal Belanja Promo (Rp)</label><input id="setPromoMin" type="number" min="0" placeholder="Contoh: 50000" class="w-full px-3.5 py-2 rounded-xl bg-pink-50/70 dark:bg-purple-950/60 border border-pink-200 dark:border-purple-800" /></div>
+              </div>
+              <div class="space-y-1 text-xs"><label class="font-semibold">Teks Sambutan Dashboard</label><textarea id="setWelcomeText" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-pink-50/70 dark:bg-purple-950/60 border border-pink-200 dark:border-purple-800"></textarea></div>
+              <div class="space-y-1 text-xs"><label class="font-semibold">Teks Bawah Loyalty Card (opsional)</label><textarea id="setLoyaltyNote" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-pink-50/70 dark:bg-purple-950/60 border border-pink-200 dark:border-purple-800"></textarea></div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-              <div class="p-3 rounded-2xl bg-pink-50/50 dark:bg-purple-950/40 border border-pink-200/70 dark:border-purple-800/50 space-y-2">
-                <label class="text-xs font-semibold block">Logo Toko (URL atau Upload)</label>
-                <input id="setLogoUrl" type="text" placeholder="https://..." class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-purple-950/60 border border-pink-200 dark:border-purple-800 text-xs" />
-                <input type="file" accept="image/*" onchange="onUploadSettingImage(event, 'logoUrl')" class="text-[11px] w-full" />
-              </div>
-              <div class="p-3 rounded-2xl bg-purple-50/50 dark:bg-purple-950/40 border border-purple-200/70 dark:border-purple-800/50 space-y-2">
-                <label class="text-xs font-semibold block">Banner Dashboard</label>
-                <input id="setBannerUrl" type="text" placeholder="https://..." class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-purple-950/60 border border-pink-200 dark:border-purple-800 text-xs" />
-                <input type="file" accept="image/*" onchange="onUploadSettingImage(event, 'bannerUrl')" class="text-[11px] w-full" />
-              </div>
-              <div class="p-3 rounded-2xl bg-sky-50/50 dark:bg-sky-950/20 border border-sky-200/70 dark:border-sky-800/50 space-y-2 sm:col-span-2">
-                <div class="flex items-center justify-between gap-2">
-                  <label class="text-xs font-semibold block">Gambar QRIS Pembayaran (URL atau Upload)</label>
-                  <button type="button" onclick="clearSettingQris()" class="px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 text-rose-500 text-[10px] font-bold cursor-pointer">Hapus Gambar QRIS</button>
+            <!-- Section B: Template Pesan WA -->
+            <details class="rounded-3xl bg-white dark:bg-[#231538] border border-emerald-200/70 dark:border-emerald-800/50 overflow-hidden">
+              <summary class="px-4 sm:px-5 py-3.5 cursor-pointer flex items-center justify-between gap-2 select-none">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">B</span>
+                  <span class="text-xs sm:text-sm font-bold text-slate-800 dark:text-white">Template Pesan WhatsApp</span>
                 </div>
-                <input id="setQrisUrl" type="text" oninput="updateSettingsQrisPreview(this.value)" placeholder="https://..." class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-purple-950/60 border border-sky-200 dark:border-sky-800 text-xs" />
-                <input id="setQrisFile" type="file" accept="image/*" onchange="onUploadSettingImage(event, 'qrisUrl')" class="text-[11px] w-full" />
-                <div id="setQrisPreviewWrap" class="hidden pt-1 flex items-center gap-3">
-                  <img id="setQrisPreview" src="" alt="Preview QRIS" class="w-24 h-24 object-contain rounded-xl bg-white border border-sky-200 p-1 shadow-sm" />
-                  <div class="space-y-1.5">
-                    <span class="block text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">✓ QRIS aktif.</span>
-                    <button type="button" onclick="openQrisCropTool()" class="px-3 py-1 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-[10px] font-bold shadow-sm cursor-pointer">✂️ Crop Ambil QR Saja</button>
+                <span class="text-[11px] text-emerald-600 dark:text-emerald-300 font-semibold">Buka / Tutup</span>
+              </summary>
+              <div class="p-4 sm:p-5 pt-2 space-y-3 text-xs border-t border-emerald-100 dark:border-emerald-900/40">
+                <div class="flex justify-end">
+                  <button type="button" onclick="resetWaTemplatesToDefault()" class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold cursor-pointer">Reset Default</button>
+                </div>
+                <div class="space-y-1"><label class="font-semibold">Pesan Checkout Produk (App &amp; Sosmed)</label><textarea id="setWaOrderTpl" rows="4" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-purple-950/60 border border-emerald-200 dark:border-emerald-800/70 leading-relaxed"></textarea></div>
+                <div class="space-y-1"><label class="font-semibold">Pesan Checkout Robux</label><textarea id="setWaRobuxTpl" rows="4" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-purple-950/60 border border-emerald-200 dark:border-emerald-800/70 leading-relaxed"></textarea></div>
+                <div class="space-y-1"><label class="font-semibold">Pesan Pengingat Expired</label><textarea id="setWaReminderTpl" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-purple-950/60 border border-emerald-200 dark:border-emerald-800/70 leading-relaxed"></textarea></div>
+              </div>
+            </details>
+
+            <!-- Section C: Visual & QRIS -->
+            <details class="rounded-3xl bg-white dark:bg-[#231538] border border-sky-200/70 dark:border-sky-800/50 overflow-hidden">
+              <summary class="px-4 sm:px-5 py-3.5 cursor-pointer flex items-center justify-between gap-2 select-none">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 text-[10px] font-bold">C</span>
+                  <span class="text-xs sm:text-sm font-bold text-slate-800 dark:text-white">Visual &amp; QRIS</span>
+                </div>
+                <span class="text-[11px] text-sky-600 dark:text-sky-300 font-semibold">Buka / Tutup</span>
+              </summary>
+              <div class="p-4 sm:p-5 pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs border-t border-sky-100 dark:border-sky-900/40">
+                <div class="p-3 rounded-2xl bg-pink-50/50 dark:bg-purple-950/40 border border-pink-200/70 dark:border-purple-800/50 space-y-2">
+                  <label class="font-semibold block">Logo Toko (URL atau Upload)</label>
+                  <input id="setLogoUrl" type="text" placeholder="https://..." class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-purple-950/60 border border-pink-200 dark:border-purple-800" />
+                  <input type="file" accept="image/*" onchange="onUploadSettingImage(event, 'logoUrl')" class="text-[11px] w-full" />
+                </div>
+                <div class="p-3 rounded-2xl bg-purple-50/50 dark:bg-purple-950/40 border border-purple-200/70 dark:border-purple-800/50 space-y-2">
+                  <label class="font-semibold block">Banner Dashboard</label>
+                  <input id="setBannerUrl" type="text" placeholder="https://..." class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-purple-950/60 border border-pink-200 dark:border-purple-800" />
+                  <input type="file" accept="image/*" onchange="onUploadSettingImage(event, 'bannerUrl')" class="text-[11px] w-full" />
+                </div>
+                <div class="p-3 rounded-2xl bg-sky-50/50 dark:bg-sky-950/20 border border-sky-200/70 dark:border-sky-800/50 space-y-2 sm:col-span-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <label class="font-semibold block">Gambar QRIS Pembayaran (URL atau Upload)</label>
+                    <button type="button" onclick="clearSettingQris()" class="px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 text-rose-500 text-[10px] font-bold cursor-pointer">Hapus Gambar QRIS</button>
                   </div>
-                </div>
-                <div id="qrisCropToolWrap" class="hidden p-3 rounded-2xl bg-white dark:bg-[#231538] border border-sky-200 dark:border-sky-800 space-y-2.5 text-[11px]">
-                  <div class="flex items-center justify-between"><span class="font-bold">Geser &amp; Zoom QR</span><button type="button" onclick="closeQrisCropTool()" class="text-slate-400 font-bold cursor-pointer">Tutup</button></div>
-                  <div class="flex flex-col sm:flex-row items-center gap-4">
-                    <canvas id="qrisCropCanvas" width="200" height="200" class="w-40 h-40 rounded-xl border-2 border-dashed border-sky-300 bg-white shrink-0"></canvas>
-                    <div class="w-full space-y-2">
-                      <div><div class="flex justify-between font-semibold"><span>Zoom</span><span id="qrisZoomVal">100%</span></div><input id="qrisZoom" type="range" min="100" max="400" value="100" oninput="renderQrisCropPreview()" class="w-full accent-sky-500" /></div>
-                      <div><div class="flex justify-between font-semibold"><span>Geser X</span><span id="qrisOffXVal">50%</span></div><input id="qrisOffX" type="range" min="0" max="100" value="50" oninput="renderQrisCropPreview()" class="w-full accent-sky-500" /></div>
-                      <div><div class="flex justify-between font-semibold"><span>Geser Y</span><span id="qrisOffYVal">50%</span></div><input id="qrisOffY" type="range" min="0" max="100" value="50" oninput="renderQrisCropPreview()" class="w-full accent-sky-500" /></div>
-                      <button type="button" onclick="applyQrisCrop()" class="w-full py-1.5 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-400 text-white font-bold shadow-sm cursor-pointer">Simpan Hasil Crop QR</button>
+                  <input id="setQrisUrl" type="text" oninput="updateSettingsQrisPreview(this.value)" placeholder="https://..." class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-purple-950/60 border border-sky-200 dark:border-sky-800" />
+                  <input id="setQrisFile" type="file" accept="image/*" onchange="onUploadSettingImage(event, 'qrisUrl')" class="text-[11px] w-full" />
+                  <div id="setQrisPreviewWrap" class="hidden pt-1 flex items-center gap-3">
+                    <img id="setQrisPreview" src="" alt="Preview QRIS" class="w-24 h-24 object-contain rounded-xl bg-white border border-sky-200 p-1 shadow-sm" />
+                    <div class="space-y-1.5">
+                      <span class="block text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">✓ QRIS aktif.</span>
+                      <button type="button" onclick="openQrisCropTool()" class="px-3 py-1 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-[10px] font-bold shadow-sm cursor-pointer">✂️ Crop Ambil QR Saja</button>
+                    </div>
+                  </div>
+                  <div id="qrisCropToolWrap" class="hidden p-3 rounded-2xl bg-white dark:bg-[#231538] border border-sky-200 dark:border-sky-800 space-y-2.5 text-[11px]">
+                    <div class="flex items-center justify-between"><span class="font-bold">Geser &amp; Zoom QR</span><button type="button" onclick="closeQrisCropTool()" class="text-slate-400 font-bold cursor-pointer">Tutup</button></div>
+                    <div class="flex flex-col sm:flex-row items-center gap-4">
+                      <canvas id="qrisCropCanvas" width="200" height="200" class="w-40 h-40 rounded-xl border-2 border-dashed border-sky-300 bg-white shrink-0"></canvas>
+                      <div class="w-full space-y-2">
+                        <div><div class="flex justify-between font-semibold"><span>Zoom</span><span id="qrisZoomVal">100%</span></div><input id="qrisZoom" type="range" min="100" max="400" value="100" oninput="renderQrisCropPreview()" class="w-full accent-sky-500" /></div>
+                        <div><div class="flex justify-between font-semibold"><span>Geser X</span><span id="qrisOffXVal">50%</span></div><input id="qrisOffX" type="range" min="0" max="100" value="50" oninput="renderQrisCropPreview()" class="w-full accent-sky-500" /></div>
+                        <div><div class="flex justify-between font-semibold"><span>Geser Y</span><span id="qrisOffYVal">50%</span></div><input id="qrisOffY" type="range" min="0" max="100" value="50" oninput="renderQrisCropPreview()" class="w-full accent-sky-500" /></div>
+                        <button type="button" onclick="applyQrisCrop()" class="w-full py-1.5 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-400 text-white font-bold shadow-sm cursor-pointer">Simpan Hasil Crop QR</button>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
+            </details>
 
-            <div class="p-4 rounded-2xl bg-purple-50/50 dark:bg-purple-950/30 border border-purple-200/70 dark:border-purple-800/50 space-y-3">
-              <div>
-                <h4 class="text-xs sm:text-sm font-bold text-slate-800 dark:text-white">Halaman QnA: Terms &amp; Condition + Info Aplikasi</h4>
+            <!-- Section D: Halaman QnA (T&C & Info Aplikasi) -->
+            <details class="rounded-3xl bg-white dark:bg-[#231538] border border-purple-200/70 dark:border-purple-800/50 overflow-hidden">
+              <summary class="px-4 sm:px-5 py-3.5 cursor-pointer flex items-center justify-between gap-2 select-none">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 text-[10px] font-bold">D</span>
+                  <span class="text-xs sm:text-sm font-bold text-slate-800 dark:text-white">Halaman QnA (T&amp;C &amp; Info Aplikasi)</span>
+                </div>
+                <span class="text-[11px] text-purple-600 dark:text-purple-300 font-semibold">Buka / Tutup</span>
+              </summary>
+              <div class="p-4 sm:p-5 pt-2 space-y-3 text-xs border-t border-purple-100 dark:border-purple-900/40">
                 <p class="text-[11px] text-slate-500">Awali baris dengan <strong># </strong> untuk judul bagian. Kolom Catatan Penting bersifat opsional.</p>
-              </div>
-              <div class="space-y-1">
-                <label class="text-xs font-semibold text-pink-600 dark:text-pink-300">Terms &amp; Condition</label>
-                <textarea id="setTermsContent" rows="5" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-purple-950/60 border border-pink-200 dark:border-purple-800 text-xs leading-relaxed"></textarea>
-              </div>
-              <div class="space-y-2 pt-2 border-t border-purple-200/60 dark:border-purple-800/50">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <label class="text-xs font-semibold text-purple-600 dark:text-purple-300">Info Aplikasi (Accordion Pop-up)</label>
-                  <select id="setAppInfoSelect" onchange="onSelectSettingAppInfo(this.value)" class="px-3 py-1.5 rounded-xl bg-white dark:bg-[#231538] border border-purple-200 dark:border-purple-800 text-xs font-semibold cursor-pointer"></select>
-                </div>
-                <textarea id="setAppInfoNote" rows="4" oninput="onEditSettingAppInfo()" placeholder="# KETENTUAN&#10;- Poin 1&#10;- Poin 2" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800 text-xs leading-relaxed"></textarea>
                 <div class="space-y-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <label class="text-[11px] font-semibold text-amber-700 dark:text-amber-300">Catatan Penting (Opsional — 1 baris 1 poin)</label>
-                    <select id="setAppNoticeIcon" onchange="onEditSettingAppInfo()" class="px-2 py-0.5 rounded-lg bg-white dark:bg-[#231538] border border-amber-200 dark:border-amber-800 text-[11px] font-bold cursor-pointer">
-                      <option value="⚠️">⚠️ Peringatan</option>
-                      <option value="💡">💡 Lampu / Tips</option>
-                    </select>
+                  <label class="font-semibold text-pink-600 dark:text-pink-300">Terms &amp; Condition</label>
+                  <textarea id="setTermsContent" rows="5" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-purple-950/60 border border-pink-200 dark:border-purple-800 leading-relaxed"></textarea>
+                </div>
+                <div class="space-y-2 pt-2 border-t border-purple-200/60 dark:border-purple-800/50">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <label class="font-semibold text-purple-600 dark:text-purple-300">Info Aplikasi (Accordion Pop-up)</label>
+                    <select id="setAppInfoSelect" onchange="onSelectSettingAppInfo(this.value)" class="px-3 py-1.5 rounded-xl bg-white dark:bg-[#231538] border border-purple-200 dark:border-purple-800 font-semibold cursor-pointer"></select>
                   </div>
-                  <textarea id="setAppInfoImportant" rows="2" oninput="onEditSettingAppInfo()" placeholder="Kosongkan jika aplikasi ini tidak butuh Catatan Penting..." class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-purple-950/60 border border-amber-200 dark:border-amber-800/60 text-xs leading-relaxed"></textarea>
+                  <textarea id="setAppInfoNote" rows="4" oninput="onEditSettingAppInfo()" placeholder="# KETENTUAN&#10;- Poin 1&#10;- Poin 2" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800 leading-relaxed"></textarea>
+                  <div class="space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <label class="text-[11px] font-semibold text-amber-700 dark:text-amber-300">Catatan Penting (Opsional — 1 baris 1 poin)</label>
+                      <select id="setAppNoticeIcon" onchange="onEditSettingAppInfo()" class="px-2 py-0.5 rounded-lg bg-white dark:bg-[#231538] border border-amber-200 dark:border-amber-800 text-[11px] font-bold cursor-pointer">
+                        <option value="⚠️">⚠️ Peringatan</option>
+                        <option value="💡">💡 Lampu / Tips</option>
+                      </select>
+                    </div>
+                    <textarea id="setAppInfoImportant" rows="2" oninput="onEditSettingAppInfo()" placeholder="Kosongkan jika aplikasi ini tidak butuh Catatan Penting..." class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-purple-950/60 border border-amber-200 dark:border-amber-800/60 leading-relaxed"></textarea>
+                  </div>
                 </div>
               </div>
+            </details>
+
+            <div class="flex justify-end pt-1">
+              <button type="button" onclick="saveSettings()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-pink-400 to-purple-400 text-white text-xs font-bold shadow-sm cursor-pointer">Simpan Pengaturan</button>
             </div>
+          </div>
 
             <button type="button" onclick="saveSettings()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-400 to-purple-400 text-white text-xs font-bold">Simpan Pengaturan</button>
           </div>
