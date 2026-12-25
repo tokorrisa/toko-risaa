@@ -160,7 +160,7 @@
     <span id="toastMsg">Berhasil!</span>
   </div>
 
-<!-- ==================== 2. HEADER & NAVIGASI TOKO ==================== -->
+<!-- ==================== 2. HEADER & NAVIGASI ==================== -->
   <header class="sticky top-0 z-50 bg-white/80 dark:bg-[#1e1231]/85 backdrop-blur-md border-b border-pink-100 dark:border-purple-900/50">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
       <button type="button" onclick="navigateTo('dashboard')" class="flex items-center gap-2.5 shrink-0 cursor-pointer">
@@ -194,7 +194,7 @@
     </div>
   </header>
 
-<!-- ==================== 3. DASHBOARD, KATALOG & RIWAYAT ORDER ==================== -->
+<!-- ==================== 3. DASHBOARD, CATALOG & RIWAYAT ORDER ==================== -->
   <main id="mainContainer" class="flex-1 w-full max-w-6xl mx-auto px-4 pt-5 pb-24 md:pb-10 transition-all duration-200">
     <section id="page-dashboard" class="space-y-6">
       <div class="w-full rounded-3xl overflow-hidden shadow-sm border border-pink-100/80 dark:border-purple-900/50 bg-white dark:bg-purple-950/30">
@@ -425,8 +425,8 @@
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Ya! Semua akun full garansi selama mengikuti SnK (tidak mengganti password/email akun sharing).</p>
         </details>
         <details class="p-4 rounded-2xl bg-white/90 dark:bg-[#231538]/90 border border-pink-100 dark:border-purple-800/50 cursor-pointer">
-          <summary class="text-sm font-bold text-slate-800 dark:text-white">Bagaimana cara klaim promo Robux?</summary>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Promo otomatis aktif saat memenuhi syarat promo yang diatur di toko.</p>
+          <summary class="text-sm font-bold text-slate-800 dark:text-white">Apakah promo berlaku untuk semua aplikasi juga?</summary>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Ya! Promo otomatis berlaku tidak hanya untuk Robux, tetapi juga untuk semua produk (termasuk aplikasi) selama memenuhi minimal belanja yang diatur di toko.</p>
         </details>
       </div>
 
@@ -714,7 +714,7 @@
     </section>
   </main>
 
-<!-- ==================== 5. POP-UP MODAL & BANNER PASANG KE HOME ==================== -->
+<!-- ==================== 5. POP-UP MODAL, FOOTER & SCRIPT UTAMA ==================== -->
   <footer class="pb-20 md:pb-6 pt-2 text-center text-xs text-slate-400 dark:text-slate-500 space-y-3">
     <div class="flex items-center justify-center gap-2.5 flex-wrap">
       <a id="footerWaLink" href="https://wa.me/6281234567890" target="_blank" class="px-3.5 py-1.5 rounded-full bg-white/90 dark:bg-[#231538]/90 border border-pink-100 dark:border-purple-800/50 text-emerald-500 font-semibold inline-flex items-center gap-1.5 shadow-sm hover:scale-105 transition-transform"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp</a>
@@ -764,7 +764,8 @@
           <div class="space-y-1"><label class="font-semibold">Kategori Utama</label><select id="admProdCat" onchange="updateAdmSubCategoryOptions()" class="w-full px-3 py-2 rounded-xl bg-pink-50/60 dark:bg-purple-950/50 border border-pink-200 dark:border-purple-800"><option value="Aplikasi Premium">Aplikasi Premium</option><option value="Sosmed Needs">Sosmed Needs</option></select></div>
           <div class="space-y-1"><label class="font-semibold">Sub-Kategori</label><select id="admProdSub" class="w-full px-3 py-2 rounded-xl bg-pink-50/60 dark:bg-purple-950/50 border border-pink-200 dark:border-purple-800"></select></div>
           <div class="space-y-1"><label class="font-semibold">Nama Aplikasi / Produk</label><input id="admProdName" required type="text" placeholder="Contoh: Viu Premium" class="w-full px-3 py-2 rounded-xl bg-pink-50/60 dark:bg-purple-950/50 border border-pink-200 dark:border-purple-800" /></div>
-          <div class="space-y-1 sm:col-span-2 lg:col-span-3"><label class="font-semibold">URL Foto Produk (opsional)</label><input id="admProdImg" type="text" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-pink-50/60 dark:bg-purple-950/50 border border-pink-200 dark:border-purple-800" /></div>
+          <div class="space-y-1 sm:col-span-2"><label class="font-semibold">URL Foto Produk (opsional)</label><input id="admProdImg" type="text" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-pink-50/60 dark:bg-purple-950/50 border border-pink-200 dark:border-purple-800" /></div>
+          <div class="space-y-1"><label class="font-semibold">Harga Coret / Asli (Opsional, Rp)</label><input id="admProdOriginalPrice" type="number" min="0" placeholder="Kosongkan jika normal" class="w-full px-3 py-2 rounded-xl bg-pink-50/60 dark:bg-purple-950/50 border border-pink-200 dark:border-purple-800" /></div>
           <div class="space-y-1 sm:col-span-2 lg:col-span-3"><label class="font-semibold">Deskripsi</label><textarea id="admProdDesc" rows="2" placeholder="Tulis deskripsi produk..." class="w-full px-3 py-2 rounded-xl bg-pink-50/60 dark:bg-purple-950/50 border border-pink-200 dark:border-purple-800"></textarea></div>
           <div class="space-y-1 sm:col-span-2 lg:col-span-3"><label class="font-semibold">SNK (Syarat &amp; Ketentuan)</label><textarea id="admProdSnk" rows="2" placeholder="Tulis SNK produk..." class="w-full px-3 py-2 rounded-xl bg-pink-50/60 dark:bg-purple-950/50 border border-pink-200 dark:border-purple-800"></textarea></div>
         </div>
@@ -1005,7 +1006,6 @@
     <div class="flex items-center gap-2 shrink-0"><button id="btnInstallHome" type="button" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-pink-400 to-purple-500 text-white text-xs font-bold">Pasang</button><button id="btnCloseInstallHome" type="button" class="px-2 py-1.5 text-xs text-slate-400">Tutup</button></div>
   </div>
 
-<!-- ==================== 6. SCRIPT LOGIKA UTAMA ==================== -->
   <script>
     const STORAGE_KEY = 'toko_risaa_state_v3';
     const FAV_KEY = 'toko_risaa_favs_v1';
@@ -1030,31 +1030,31 @@
         bannerUrl: 'https://tokorisaa.com/header.jpg', logoUrl: 'https://tokorisaa.com/logo.png', qrisUrl: '',
       },
       products: [
-        { id: 'p1', name: 'Netflix Premium', category: 'Aplikasi Premium', subCategory: 'Streaming', price: 25000, img: 'https://placehold.co/300x300/fce7f3/db2777?text=Netflix', desc: 'Akun resmi kualitas 4K UHD, anti hold, support semua device.', snk: 'Dilarang mengganti password/email atau profil user lain.', packages: [
+        { id: 'p1', name: 'Netflix Premium', category: 'Aplikasi Premium', subCategory: 'Streaming', price: 25000, originalPrice: 35000, img: 'https://placehold.co/300x300/fce7f3/db2777?text=Netflix', desc: 'Akun resmi kualitas 4K UHD, anti hold, support semua device.', snk: 'Dilarang mengganti password/email atau profil user lain.', packages: [
           { label: '1 Profile 1 User (1 Hari)', price: 4000 }, { label: '1 Profile 1 User (7 Hari)', price: 12000 },
           { label: '1 Profile 1 User (1 Bulan)', price: 32000 }, { label: '1 Profile 2 User (1 Bulan)', price: 25000 },
         ]},
-        { id: 'p2', name: 'Spotify Premium', category: 'Aplikasi Premium', subCategory: 'Streaming', price: 18000, img: 'https://placehold.co/300x300/dcfce7/15803d?text=Spotify', desc: 'Dengar musik bebas iklan, bisa download offline.', snk: 'Akun legal, garansi penuh selama masa aktif.', packages: [
+        { id: 'p2', name: 'Spotify Premium', category: 'Aplikasi Premium', subCategory: 'Streaming', price: 18000, originalPrice: 0, img: 'https://placehold.co/300x300/dcfce7/15803d?text=Spotify', desc: 'Dengar musik bebas iklan, bisa download offline.', snk: 'Akun legal, garansi penuh selama masa aktif.', packages: [
           { label: 'Indplan 1 Bulan', price: 18000 }, { label: 'Famplan 1 Bulan', price: 15000 },
         ]},
-        { id: 'p3', name: 'YouTube Premium', category: 'Aplikasi Premium', subCategory: 'Streaming', price: 12000, img: 'https://placehold.co/300x300/fee2e2/b91c1c?text=YouTube', desc: 'Bebas iklan + YouTube Music + putar latar belakang.', snk: 'Invite via email aktif.', packages: [
+        { id: 'p3', name: 'YouTube Premium', category: 'Aplikasi Premium', subCategory: 'Streaming', price: 12000, originalPrice: 0, img: 'https://placehold.co/300x300/fee2e2/b91c1c?text=YouTube', desc: 'Bebas iklan + YouTube Music + putar latar belakang.', snk: 'Invite via email aktif.', packages: [
           { label: 'Famplan 1 Bulan', price: 12000 }, { label: 'Indplan 1 Bulan', price: 20000 },
         ]},
-        { id: 'p4', name: 'ChatGPT Plus', category: 'Aplikasi Premium', subCategory: 'Education & AI', price: 35000, img: 'https://placehold.co/300x300/e0e7ff/4338ca?text=ChatGPT', desc: 'Akses GPT-4o cepat untuk belajar, nugas & riset.', snk: 'Penggunaan wajar, dilarang share akun.', packages: [
+        { id: 'p4', name: 'ChatGPT Plus', category: 'Aplikasi Premium', subCategory: 'Education & AI', price: 35000, originalPrice: 0, img: 'https://placehold.co/300x300/e0e7ff/4338ca?text=ChatGPT', desc: 'Akses GPT-4o cepat untuk belajar, nugas & riset.', snk: 'Penggunaan wajar, dilarang share akun.', packages: [
           { label: 'Sharing 1 Bulan', price: 35000 }, { label: 'Private 1 Bulan', price: 195000 },
         ]},
-        { id: 'p5', name: 'Canva Pro', category: 'Aplikasi Premium', subCategory: 'Editing', price: 10000, img: 'https://placehold.co/300x300/e0f2fe/0369a1?text=Canva+Pro', desc: 'Akses semua template, elemen & hapus background.', snk: 'Legal via invite tim.', packages: [
+        { id: 'p5', name: 'Canva Pro', category: 'Aplikasi Premium', subCategory: 'Editing', price: 10000, originalPrice: 15000, img: 'https://placehold.co/300x300/e0f2fe/0369a1?text=Canva+Pro', desc: 'Akses semua template, elemen & hapus background.', snk: 'Legal via invite tim.', packages: [
           { label: 'Member 1 Bulan', price: 10000 }, { label: 'Member 1 Tahun', price: 45000 },
         ]},
-        { id: 'p6', name: 'CapCut Pro', category: 'Aplikasi Premium', subCategory: 'Editing', price: 15000, img: 'https://placehold.co/300x300/f3e8ff/7e22ce?text=CapCut', desc: 'Semua efek pro, transisi & export tanpa watermark.', snk: 'Login maksimal 1 device.', packages: [
+        { id: 'p6', name: 'CapCut Pro', category: 'Aplikasi Premium', subCategory: 'Editing', price: 15000, originalPrice: 0, img: 'https://placehold.co/300x300/f3e8ff/7e22ce?text=CapCut', desc: 'Semua efek pro, transisi & export tanpa watermark.', snk: 'Login maksimal 1 device.', packages: [
           { label: 'Sharing 1 Bulan', price: 15000 }, { label: 'Private 1 Bulan', price: 35000 },
         ]},
-        { id: 'p7', name: 'Microsoft 365', category: 'Aplikasi Premium', subCategory: 'Other Apps', price: 20000, img: 'https://placehold.co/300x300/fef3c7/b45309?text=MS+365', desc: 'Word, Excel, PowerPoint + OneDrive cloud.', snk: 'Garansi aktif sesuai durasi.', packages: [{ label: '1 Tahun Legal', price: 20000 }] },
-        { id: 's1', name: '100 Followers Facebook', category: 'Sosmed Needs', subCategory: 'Facebook', price: 8000, variations: ['Low Drop', 'High Quality'] },
-        { id: 's2', name: '200 Followers Facebook', category: 'Sosmed Needs', subCategory: 'Facebook', price: 15000, variations: ['Low Drop', 'High Quality'] },
-        { id: 's3', name: '500 Followers Instagram', category: 'Sosmed Needs', subCategory: 'Instagram', price: 18000, variations: ['Akun Indo', 'Mix World'] },
-        { id: 's4', name: '1000 Likes TikTok', category: 'Sosmed Needs', subCategory: 'TikTok', price: 12000, variations: [] },
-        { id: 's5', name: '100 Followers Saluran WhatsApp', category: 'Sosmed Needs', subCategory: 'WhatsApp', price: 14000, variations: ['Standar', 'Fast'] },
+        { id: 'p7', name: 'Microsoft 365', category: 'Aplikasi Premium', subCategory: 'Other Apps', price: 20000, originalPrice: 0, img: 'https://placehold.co/300x300/fef3c7/b45309?text=MS+365', desc: 'Word, Excel, PowerPoint + OneDrive cloud.', snk: 'Garansi aktif sesuai durasi.', packages: [{ label: '1 Tahun Legal', price: 20000 }] },
+        { id: 's1', name: '100 Followers Facebook', category: 'Sosmed Needs', subCategory: 'Facebook', price: 8000, originalPrice: 0, variations: ['Low Drop', 'High Quality'] },
+        { id: 's2', name: '200 Followers Facebook', category: 'Sosmed Needs', subCategory: 'Facebook', price: 15000, originalPrice: 0, variations: ['Low Drop', 'High Quality'] },
+        { id: 's3', name: '500 Followers Instagram', category: 'Sosmed Needs', subCategory: 'Instagram', price: 18000, originalPrice: 0, variations: ['Akun Indo', 'Mix World'] },
+        { id: 's4', name: '1000 Likes TikTok', category: 'Sosmed Needs', subCategory: 'TikTok', price: 12000, originalPrice: 0, variations: [] },
+        { id: 's5', name: '100 Followers Saluran WhatsApp', category: 'Sosmed Needs', subCategory: 'WhatsApp', price: 14000, originalPrice: 0, variations: ['Standar', 'Fast'] },
       ],
       orders: [
         { id: 'RS1001', cust: 'Risa', contact: '081234567890', product: 'Netflix Premium', total: 25000, expense: 15000, status: 'Selesai', date: '18 Des 2026', expire: '18 Jan 2027' },
@@ -1202,7 +1202,22 @@
     }
     function toggleAdminPage() { navigateTo('admin'); }
 
-    // --- Katalog & Perbaikan Durasi/Harga per Variasi ---
+    // --- Katalog, Harga Coret Per Produk & Perbaikan Durasi/Harga per Variasi ---
+    function renderProductCardPrice(p, prefixText = '') {
+      const sellPrice = Number(p.price || 0);
+      const origPrice = Number(p.originalPrice || 0);
+      if (origPrice > sellPrice && sellPrice > 0) {
+        return `
+          <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+            <span class="text-[11px] text-slate-400 line-through">${prefixText}${formatRp(origPrice)}</span>
+            <span class="text-xs font-bold text-pink-500">${formatRp(sellPrice)}</span>
+            <span class="px-1.5 py-0.5 rounded-full bg-pink-100 dark:bg-pink-900/50 text-pink-600 dark:text-pink-300 text-[9px] font-bold">Promo</span>
+          </div>
+        `;
+      }
+      return `<p class="text-xs font-bold text-pink-500 mt-0.5">${prefixText}${formatRp(sellPrice)}</p>`;
+    }
+
     function switchCatalogCat(cat) {
       currentCatalogCat = cat; catalogCurrentPage = 1;
       document.querySelectorAll('.cat-main-btn').forEach(btn => {
@@ -1242,9 +1257,10 @@
       grid.innerHTML = pageItems.map(p => {
         const safeName = String(p.name || '').replace(/'/g, "\\'"), varsJson = JSON.stringify(p.variations || []).replace(/"/g, '&quot;');
         if (p.category === 'Sosmed Needs') {
-          return `<div class="soft-card p-3.5 rounded-2xl border border-pink-100 dark:border-purple-800/50 flex flex-col justify-between gap-3"><div><span class="inline-block px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-900/40 text-sky-600 dark:text-sky-300 text-[9px] font-bold mb-1.5">${p.subCategory}</span><h4 class="text-xs sm:text-sm font-bold text-slate-800 dark:text-white leading-tight">${p.name}</h4><p class="text-xs font-bold text-pink-500 mt-1">${formatRp(p.price)}</p></div><button type="button" onclick="openAppBuyNowModal('${safeName}', ${p.price}, ${varsJson})" class="w-full py-2 rounded-xl bg-gradient-to-r from-pink-400 to-purple-400 text-white text-xs font-bold cursor-pointer">Beli</button></div>`;
+          return `<div class="soft-card p-3.5 rounded-2xl border border-pink-100 dark:border-purple-800/50 flex flex-col justify-between gap-3"><div><span class="inline-block px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-900/40 text-sky-600 dark:text-sky-300 text-[9px] font-bold mb-1.5">${p.subCategory}</span><h4 class="text-xs sm:text-sm font-bold text-slate-800 dark:text-white leading-tight">${p.name}</h4>${renderProductCardPrice(p)}</div><button type="button" onclick="openAppBuyNowModal('${safeName}', ${p.price}, ${varsJson})" class="w-full py-2 rounded-xl bg-gradient-to-r from-pink-400 to-purple-400 text-white text-xs font-bold cursor-pointer">Beli</button></div>`;
         }
-        return `<div class="soft-card p-3.5 rounded-2xl border border-pink-100 dark:border-purple-800/50 flex flex-col justify-between gap-2.5"><div class="flex items-start justify-between gap-2"><img src="${p.img || 'https://placehold.co/96x96/fce7f3/db2777?text=App'}" alt="${p.name}" class="w-12 h-12 rounded-2xl object-cover border border-pink-100 dark:border-purple-800/50 shrink-0" /><button type="button" onclick="toggleFavorite('${p.id}', event)" class="w-7 h-7 rounded-full bg-pink-50 dark:bg-purple-950/60 flex items-center justify-center text-xs ${favorites.includes(p.id) ? 'text-pink-500' : 'text-slate-300'} cursor-pointer">♥</button></div><div><h4 class="text-xs sm:text-sm font-bold text-slate-800 dark:text-white leading-tight">${p.name}</h4><p class="text-xs font-bold text-pink-500 mt-0.5">Mulai ${formatRp(p.price)}</p></div><button type="button" onclick="openPackageModal('${p.id}')" class="w-full py-2 rounded-xl bg-gradient-to-r from-pink-400 to-purple-400 text-white text-xs font-bold cursor-pointer">Pilih Paket</button></div>`;
+        const isFav = favorites.includes(p.id);
+        return `<div class="soft-card p-3.5 rounded-2xl border border-pink-100 dark:border-purple-800/50 flex flex-col justify-between gap-2.5"><div class="flex items-start justify-between gap-2"><img src="${p.img || 'https://placehold.co/96x96/fce7f3/db2777?text=App'}" alt="${p.name}" class="w-12 h-12 rounded-2xl object-cover border border-pink-100 dark:border-purple-800/50 shrink-0" /><button type="button" onclick="toggleFavorite('${p.id}', event)" class="w-8 h-8 rounded-full bg-pink-50 dark:bg-purple-950/60 flex items-center justify-center ${isFav ? 'text-pink-500' : 'text-slate-300'} cursor-pointer transition-transform hover:scale-105"><i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-pink-500' : ''}"></i></button></div><div><h4 class="text-xs sm:text-sm font-bold text-slate-800 dark:text-white leading-tight">${p.name}</h4>${renderProductCardPrice(p, 'Mulai ')}</div><button type="button" onclick="openPackageModal('${p.id}')" class="w-full py-2 rounded-xl bg-gradient-to-r from-pink-400 to-purple-400 text-white text-xs font-bold cursor-pointer">Pilih Paket</button></div>`;
       }).join('');
 
       if (pag) pag.innerHTML = totalPages > 1 ? Array.from({ length: totalPages }, (_, i) => i + 1).map(n => `<button type="button" onclick="catalogCurrentPage=${n};renderCatalog();" class="w-7 h-7 rounded-full text-xs font-bold ${n === catalogCurrentPage ? 'bg-pink-500 text-white' : 'bg-white dark:bg-[#231538] border border-pink-200 dark:border-purple-800'}">${n}</button>`).join('') : '';
@@ -1322,7 +1338,18 @@
     function closePackageModal() { document.getElementById('packageModal').classList.add('hidden'); syncModalBodyScrollLock(); }
     function updatePackagePrice() {
       const pk = getSelectedPkg(), el = document.getElementById('pkgModalPrice');
-      if (el) el.textContent = pk.missing ? 'Belum diatur' : formatRp(pk.price);
+      if (!el) return;
+      if (pk.missing) {
+        el.textContent = 'Belum diatur';
+      } else {
+        const orig = Number(currentPkgProduct?.originalPrice || 0);
+        const sell = Number(pk.price || 0);
+        if (orig > sell && sell > 0) {
+          el.innerHTML = `<div class="flex items-center gap-1.5 flex-wrap justify-end"><span class="text-xs text-slate-400 line-through">${formatRp(orig)}</span><span class="text-lg font-bold text-pink-500">${formatRp(sell)}</span><span class="px-2 py-0.5 rounded-full bg-pink-100 dark:bg-pink-900/60 text-pink-600 dark:text-pink-300 text-[10px] font-bold">Promo</span></div>`;
+        } else {
+          el.textContent = formatRp(sell);
+        }
+      }
       togglePackageActionBtns();
     }
     function addSelectedPackageToCart() {
@@ -1626,7 +1653,7 @@
       const m = document.getElementById('adminProductModal'); if (!m.classList.contains('hidden')) return closeAdminProductForm();
       document.getElementById('admProdFormTitle').textContent = 'Tambah Produk Baru'; document.getElementById('admProdEditId').value = '';
       document.getElementById('admProdCat').value = adminCatalogCat || 'Aplikasi Premium'; updateAdmSubCategoryOptions();
-      ['admProdName', 'admProdImg', 'admProdDesc', 'admProdSnk'].forEach(id => document.getElementById(id).value = '');
+      ['admProdName', 'admProdImg', 'admProdOriginalPrice', 'admProdDesc', 'admProdSnk'].forEach(id => document.getElementById(id).value = '');
       admPlanDraft = [{ name: 'Sharing', durations: [{ dur: '1 Bulan', price: 15000 }] }]; renderAdmPlans();
       m.classList.remove('hidden'); syncModalBodyScrollLock(); lucide.createIcons();
     }
@@ -1639,7 +1666,7 @@
       const p = state.products.find(x => x.id === prodId); if (!p) return;
       document.getElementById('admProdFormTitle').textContent = `Edit Produk: ${p.name}`; document.getElementById('admProdEditId').value = p.id;
       document.getElementById('admProdCat').value = p.category || 'Aplikasi Premium'; updateAdmSubCategoryOptions(p.subCategory);
-      document.getElementById('admProdName').value = p.name || ''; document.getElementById('admProdImg').value = p.img || ''; document.getElementById('admProdDesc').value = p.desc || ''; document.getElementById('admProdSnk').value = p.snk || '';
+      document.getElementById('admProdName').value = p.name || ''; document.getElementById('admProdImg').value = p.img || ''; document.getElementById('admProdOriginalPrice').value = p.originalPrice || ''; document.getElementById('admProdDesc').value = p.desc || ''; document.getElementById('admProdSnk').value = p.snk || '';
       const grouped = {};
       (p.packages || []).forEach(pk => { const { v, d } = parsePkgLabel(pk.label); (grouped[v] = grouped[v] || []).push({ dur: d, price: Number(pk.price || 0) }); });
       admPlanDraft = Object.keys(grouped).length ? Object.entries(grouped).map(([name, durations]) => ({ name, durations })) : [{ name: 'Reguler', durations: [{ dur: '1 Bulan', price: Number(p.price || 0) }] }];
@@ -1648,9 +1675,10 @@
     function saveAdminProduct(e) {
       e.preventDefault();
       const editId = document.getElementById('admProdEditId').value.trim(), cat = document.getElementById('admProdCat').value, sub = document.getElementById('admProdSub').value, name = document.getElementById('admProdName').value.trim();
+      const origPrice = Number(document.getElementById('admProdOriginalPrice')?.value || 0);
       const packages = [], variations = []; let minPrice = Infinity;
       admPlanDraft.forEach(pl => { const pName = (pl.name || 'Reguler').trim(); if (!variations.includes(pName)) variations.push(pName); (pl.durations || []).forEach(d => { const price = Number(d.price || 0); packages.push({ label: `${pName} (${(d.dur || '1 Bulan').trim()})`, price }); if (price > 0 && price < minPrice) minPrice = price; }); });
-      const data = { name, category: cat, subCategory: sub, price: minPrice === Infinity ? 0 : minPrice, img: document.getElementById('admProdImg').value.trim() || 'https://placehold.co/300x300/fce7f3/db2777?text=App', desc: document.getElementById('admProdDesc').value.trim(), snk: document.getElementById('admProdSnk').value.trim(), packages: cat === 'Sosmed Needs' ? [] : packages, variations: cat === 'Sosmed Needs' ? variations : [] };
+      const data = { name, category: cat, subCategory: sub, price: minPrice === Infinity ? 0 : minPrice, originalPrice: origPrice > 0 ? origPrice : 0, img: document.getElementById('admProdImg').value.trim() || 'https://placehold.co/300x300/fce7f3/db2777?text=App', desc: document.getElementById('admProdDesc').value.trim(), snk: document.getElementById('admProdSnk').value.trim(), packages: cat === 'Sosmed Needs' ? [] : packages, variations: cat === 'Sosmed Needs' ? variations : [] };
       if (editId) { const i = state.products.findIndex(x => x.id === editId); if (i > -1) state.products[i] = { ...state.products[i], ...data }; } else state.products.push({ id: 'p' + Date.now(), ...data });
       saveState(); closeAdminProductForm(); renderAdminProducts(); renderCatalog(); showToast('Produk disimpan!');
     }
@@ -1664,7 +1692,7 @@
       document.getElementById('admPremiumSubBar')?.classList.toggle('hidden', adminCatalogCat !== 'Aplikasi Premium');
       document.getElementById('admSosmedSubBar')?.classList.toggle('hidden', adminCatalogCat !== 'Sosmed Needs');
       const items = (state.products || []).filter(p => p.category === adminCatalogCat && (adminCatalogSub === 'Semua' || p.subCategory === adminCatalogSub) && (!adminCatalogSearchQuery || String(p.name || '').toLowerCase().includes(adminCatalogSearchQuery)));
-      document.getElementById('adminProductList').innerHTML = items.length ? items.map(p => `<div class="p-3.5 rounded-2xl bg-pink-50/40 dark:bg-purple-950/40 border border-pink-100 dark:border-purple-800/50 flex flex-col justify-between gap-2.5"><div class="flex items-start justify-between gap-2"><img src="${p.img || 'https://placehold.co/96x96/fce7f3/db2777?text=App'}" class="w-12 h-12 rounded-2xl object-cover border border-pink-100 shrink-0" /><span class="px-2 py-0.5 rounded-full bg-white dark:bg-[#231538] text-[9px] font-bold text-pink-500">${p.subCategory || '-'}</span></div><div><h4 class="text-xs sm:text-sm font-bold truncate">${p.name}</h4><p class="text-xs font-bold text-pink-500 mt-0.5">Mulai ${formatRp(p.price)}</p></div><div class="grid grid-cols-3 gap-1"><button type="button" onclick="openEditAdminProduct('${p.id}')" class="py-1.5 rounded-xl bg-amber-50 text-amber-600 text-[10px] font-bold cursor-pointer">Edit</button><button type="button" onclick="copyProductPricelist('${p.id}')" class="py-1.5 rounded-xl bg-purple-50 text-purple-600 text-[10px] font-bold cursor-pointer">Copy PL</button><button type="button" onclick="deleteAdminProduct('${p.id}')" class="py-1.5 rounded-xl bg-rose-50 text-rose-500 text-[10px] font-bold cursor-pointer">Hapus</button></div></div>`).join('') : '<div class="col-span-full py-10 text-center text-xs text-slate-500">Belum ada produk.</div>';
+      document.getElementById('adminProductList').innerHTML = items.length ? items.map(p => `<div class="p-3.5 rounded-2xl bg-pink-50/40 dark:bg-purple-950/40 border border-pink-100 dark:border-purple-800/50 flex flex-col justify-between gap-2.5"><div class="flex items-start justify-between gap-2"><img src="${p.img || 'https://placehold.co/96x96/fce7f3/db2777?text=App'}" class="w-12 h-12 rounded-2xl object-cover border border-pink-100 shrink-0" /><span class="px-2 py-0.5 rounded-full bg-white dark:bg-[#231538] text-[9px] font-bold text-pink-500">${p.subCategory || '-'}</span></div><div><h4 class="text-xs sm:text-sm font-bold truncate">${p.name}</h4>${renderProductCardPrice(p, 'Mulai ')}</div><div class="grid grid-cols-3 gap-1"><button type="button" onclick="openEditAdminProduct('${p.id}')" class="py-1.5 rounded-xl bg-amber-50 text-amber-600 text-[10px] font-bold cursor-pointer">Edit</button><button type="button" onclick="copyProductPricelist('${p.id}')" class="py-1.5 rounded-xl bg-purple-50 text-purple-600 text-[10px] font-bold cursor-pointer">Copy PL</button><button type="button" onclick="deleteAdminProduct('${p.id}')" class="py-1.5 rounded-xl bg-rose-50 text-rose-500 text-[10px] font-bold cursor-pointer">Hapus</button></div></div>`).join('') : '<div class="col-span-full py-10 text-center text-xs text-slate-500">Belum ada produk.</div>';
       lucide.createIcons();
     }
 
